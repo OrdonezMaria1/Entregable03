@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <section id="calculadora">
+        <h2>Calculadora Básica</h2>
+        <label>Número 1:<input type="number" id="number1"></label><br>
+        <label>Número 2:<input type="number" id="number2"></label><br><br>
+        <button onclick="realizarOperacion('suma')">Sumar</button>
+        <button onclick="realizarOperacion('resta')">Restar</button>
+        <button onclick="realizarOperacion('multiplicacion')">Multiplicar</button>
+        <button onclick="realizarOperacion('division')">Dividir</button>
+        <p id="resultado"></p>
+
+        <script>
+            function realizarOperacion(operacion){
+                const num1 = parseFloat(document.getElementById("number1").value);
+                const num2 = parseFloat(document.getElementById("number2").value);
+                let resultado;
+
+                switch(operacion){
+                    case 'suma': resultado = suma(num1,num2); break;
+                    case 'resta': resultado = resta(num1,num2); break;
+                    case 'multiplicacion': resultado = multiplicacion(num1,num2); break;
+                    case 'division': resultado = division(num1,num2); break;
+                }
+                document.getElementById("resultado").textContent = `Resultado: ${resultado}`;
+            }
+
+            function suma(num1,num2){
+                return num1+num2;
+            }
+            function resta(num1,num2){
+                return num1-num2;
+            }
+            function multiplicacion(num1,num2){
+                return num1*num2;
+            }
+            function division(num1,num2){
+                if(num2 != 0){
+                    return num1/num2;
+                }else{
+                    return "Error: no se puede dividir por cero"
+                }
+            }           
+
+        </script>
+    </section>
+    
+</body>
+</html>
